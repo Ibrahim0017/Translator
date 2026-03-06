@@ -5,7 +5,7 @@ const App = () => {
   const [inputText, setInputText] = useState("");
   const [translatedText, setTranslatedText] = useState("");
   const [sourceLang, setSourceLang] = useState("en");
-  const [targetLang, setTargetLang] = useState("fr", "ko");
+  const [targetLang, setTargetLang] = useState("fr");
   const [loading, setLoading] = useState(false);
 
   const translateText = async () => {
@@ -26,17 +26,18 @@ const App = () => {
             from: sourceLang,
             to: targetLang,
             data: inputText,
-            platform: "api", // required field
+            platform: "api",
           }),
         }
       );
 
       const result = await res.json();
-      setTranslatedText(result.result); // 'result' contains translated text
+      setTranslatedText(result.result);
     } catch (err) {
       console.error(err);
       alert("Translation failed.");
     }
+
     setLoading(false);
   };
 
@@ -48,7 +49,7 @@ const App = () => {
         placeholder="Enter text here..."
         value={inputText}
         onChange={(e) => setInputText(e.target.value)}
-      ></textarea>
+      />
 
       <div className="controls">
         <label>
@@ -58,6 +59,17 @@ const App = () => {
             onChange={(e) => setSourceLang(e.target.value)}
           >
             <option value="en">English</option>
+            <option value="fr">French</option>
+            <option value="ko">Korean</option>
+            <option value="es">Spanish</option>
+            <option value="de">German</option>
+            <option value="it">Italian</option>
+            <option value="pt">Portuguese</option>
+            <option value="ar">Arabic</option>
+            <option value="ru">Russian</option>
+            <option value="hi">Hindi</option>
+            <option value="zh">Chinese</option>
+            <option value="ja">Japanese</option>
           </select>
         </label>
 
@@ -67,8 +79,18 @@ const App = () => {
             value={targetLang}
             onChange={(e) => setTargetLang(e.target.value)}
           >
+            <option value="en">English</option>
             <option value="fr">French</option>
             <option value="ko">Korean</option>
+            <option value="es">Spanish</option>
+            <option value="de">German</option>
+            <option value="it">Italian</option>
+            <option value="pt">Portuguese</option>
+            <option value="ar">Arabic</option>
+            <option value="ru">Russian</option>
+            <option value="hi">Hindi</option>
+            <option value="zh">Chinese</option>
+            <option value="ja">Japanese</option>
           </select>
         </label>
 
